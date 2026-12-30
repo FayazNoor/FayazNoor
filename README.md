@@ -11,10 +11,10 @@
 
 ### 🚀 About Me
 
-- 🔭 I'm currently learning **AI/ML and Generative AI**
-- 🌱 I'm exploring **Large Language Models, Deep Learning, and AI Agents**
-- 💡 Passionate about **Machine Learning, Computer Vision, and NLP**
-- 🎯 Building intelligent systems that solve real-world problems
+- 🔭 I lead client products at **TensorFold** from the first design to daily operation, and the team on several AI agent products
+- 🔌 I published the [**Google Workspace plugin for OpenClaw**](https://github.com/tensorfold/openclaw-google-workspace): 24 tools for 6 services
+- 🌱 More than 120 accepted pull requests in 16 open-source projects, among them **MTEB, LightRAG and great-tables**. I work with an AI assistant and review every change myself
+- 🎓 BS in Artificial Intelligence from **FAST-NUCES Peshawar**, with a silver medal
 - 📫 Reach me at **fayaz.noor.afridi@gmail.com**
 
 ---
