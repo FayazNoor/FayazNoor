@@ -1,5 +1,7 @@
 <h1 align="center">Hi 👋, I'm Fayaz Noor</h1>
-<h3 align="center">AI/ML Engineer | Generative AI Enthusiast | Senior Student at Fast NUCES Peshawar</h3>
+<h3 align="center">Full-Stack AI Engineer at TensorFold · Peshawar, Pakistan</h3>
+<p align="center">I build AI agents for Google Workspace, automate invoice reviews and contribute to open-source projects.</p>
+<p align="center"><a href="https://fayaznoor.com/"><strong>Fayaz Noor’s portfolio and CV</strong></a></p>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=fayaznoor&label=Profile%20views&color=0e75b6&style=flat" alt="fayaznoor" />
