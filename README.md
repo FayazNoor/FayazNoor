@@ -1,33 +1,35 @@
-<p align="center"><a href="https://fayaznoor.com"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/calendar-dark.svg">
-<img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/calendar-light.svg" width="100%" alt="Squares of a GitHub calendar write: Fayaz Noor, Full-Stack AI Engineer. Then: the number of his accepted pull requests, counted live.">
-</picture></a></p>
+<p><a href="https://fayaznoor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/titles-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/titles-light.svg" width="100%" alt="Fayaz Noor, Full-Stack AI Engineer. The name is written in the titles of his accepted pull requests, counted live."></picture></a></p>
 
 **Full-Stack AI Engineer at TensorFold, remote from Peshawar, Pakistan.** I turn AI models into products that companies can rely on.
 
 **BS in Artificial Intelligence** from FAST-NUCES Peshawar, with a silver medal.
 
-### Work
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-work-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-work-light.svg" height="36" alt="Work"></picture></h3>
 
-- **Four client products at TensorFold:** monitoring for phone lines, websites and email, contracts and invoices, answers from company data, and AI agents for office work.
-- **[Google Workspace plugin for OpenClaw](https://github.com/tensorfold/openclaw-google-workspace):** 24 tools for 6 services, open to everyone.
-- **Open source:** accepted pull requests in projects that many people use, among them [pointblank](https://github.com/posit-dev/pointblank), [great-tables](https://github.com/posit-dev/great-tables), [MTEB](https://github.com/embeddings-benchmark/mteb), [MockK](https://github.com/mockk/mockk) and [LightRAG](https://github.com/HKUDS/LightRAG). I work with an AI assistant and review every change myself.
-- **Islah:** an investing app for shareholders on the Pakistan Stock Exchange. I am the founder and lead developer.
+<p>
+<a href="https://fayaznoor.com/work/"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-clients-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-clients-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-clients-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-clients-light.svg" width="100%" alt="Four client products. Monitoring for phone lines, websites and email, contracts and invoices, answers from company data, and AI agents for office work. Built at TensorFold."></picture></a>
+<a href="https://github.com/tensorfold/openclaw-google-workspace"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-plugin-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-plugin-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-plugin-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-plugin-light.svg" width="100%" alt="Google Workspace plugin. Lets OpenClaw agents work with Google Workspace: 24 tools for 6 services, open to everyone."></picture></a>
+<a href="https://github.com/search?q=author%3AFayazNoor+is%3Apr+is%3Amerged+-user%3AFayazNoor&amp;type=pullrequests"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-source-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-source-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-source-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-source-light.svg" width="100%" alt="Open source. Accepted pull requests in pointblank, great-tables, MTEB, MockK, LightRAG and more. I work with an AI assistant and review every change myself."></picture></a>
+<a href="https://fayaznoor.com/work/#islah-demo"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-islah-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-islah-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-islah-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-islah-light.svg" width="100%" alt="Islah. An investing app for shareholders on the Pakistan Stock Exchange. I am the founder and lead developer."></picture></a>
+</p>
 
-### Counted live
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-stats-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-stats-light.svg" height="36" alt="Stats"></picture></h3>
 
-<p align="center"><a href="https://github.com/FayazNoor?tab=repositories"><picture>
-<source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/board-phone-dark.svg">
-<source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/board-phone-light.svg">
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/board-dark.svg">
-<img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/board-light.svg" width="100%" alt="A departure board with my accepted pull requests, my latest accepted work, my programming languages and the tools in my projects, counted from GitHub several times a day.">
-</picture></a></p>
+<p><a href="https://github.com/FayazNoor?tab=repositories"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/poster-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/poster-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/poster-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/poster-light.svg" width="100%" alt="My accepted pull requests, my programming languages, the tools in my own projects and my latest accepted work, counted from GitHub several times a day."></picture></a></p>
 
-### For fun
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-fun-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-fun-light.svg" height="36" alt="For fun"></picture></h3>
 
-- **[Islamia College in 3D](https://islamia-campus.vercel.app):** walk through a century-old campus in the browser.
-- **[DastarKhwan](https://dastarkhwan-alpha.vercel.app):** a dinner-table game for many players, made alone in 90 minutes.
+<p>
+<a href="https://islamia-campus.vercel.app"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-campus-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-campus-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-campus-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-campus-light.svg" width="100%" alt="Islamia College in 3D. Walk through a century-old campus in the browser."></picture></a>
+<a href="https://dastarkhwan-alpha.vercel.app"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-dastarkhwan-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-dastarkhwan-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-dastarkhwan-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/row-dastarkhwan-light.svg" width="100%" alt="DastarKhwan. A dinner-table game for many players, made alone in 90 minutes."></picture></a>
+</p>
 
-### Say hello
+<h3><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-hello-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/head-hello-light.svg" height="36" alt="Say hello"></picture></h3>
 
-[Portfolio](https://fayaznoor.com) | [CV](https://fayaznoor.com/cv/Fayaz-Noor-CV.pdf) | [LinkedIn](https://linkedin.com/in/fayaz-noor) | [Kaggle](https://kaggle.com/fayaznoor10) | [fayaz.noor.afridi@gmail.com](mailto:fayaz.noor.afridi@gmail.com)
+<p>
+<a href="https://fayaznoor.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-portfolio-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-portfolio-light.svg" height="40" alt="Portfolio"></picture></a>
+<a href="https://fayaznoor.com/cv/Fayaz-Noor-CV.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-cv-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-cv-light.svg" height="40" alt="CV"></picture></a>
+<a href="https://linkedin.com/in/fayaz-noor"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-linkedin-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>
+<a href="https://kaggle.com/fayaznoor10"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-kaggle-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-kaggle-light.svg" height="40" alt="Kaggle"></picture></a>
+<a href="mailto:fayaz.noor.afridi@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-email-dark.svg"><img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/button-email-light.svg" height="40" alt="Email"></picture></a>
+</p>
