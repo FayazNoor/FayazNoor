@@ -14,9 +14,12 @@ def desk(theme, phone):
     return a.svg(H, 'Say hello: Fayaz Noor sits at his laptop and letters fly to him')
 KEYS = {'portfolio': ('#8250df', '#5a32a8', '#fff'), 'cv': ('#f0743e', '#b04a1c', '#fff'), 'linkedin': ('#0a66c2', '#06437f', '#fff'), 'kaggle': ('#20beff', '#0b83b5', '#04212e'), 'email': ('#1fa97c', '#107053', '#fff')}
 def desk_tile(theme, phone, i):                             # solid keys, each link in its own colour; one after the other is pressed
-    h = 100 if phone else 122; a, w = tile(theme, phone); k, t, ic = LINKS[i]; face, side, ink = KEYS[k]; m = 3 if phone else 6; r = 13 if phone else 18; b = h - 24; z = 28 if phone else 36
-    a.r(m, 16, w - 2 * m, b, side, r); a.raw(f'<g class="key" style="animation-delay:{num(i * 1.1 + 1, 1)}s">'); a.r(m, 8, w - 2 * m, b, face, r); a.raw(f'<path d="M{m + r} 10.500H{num(w - m - r)}" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".38"/>'); a.raw(icon(ic, w / 2 - z / 2, 21 if phone else 24, z, ink)); a.t(t, 15 if phone else 20, w / 2, 69 if phone else 84, 'bold', ink, 'middle'); a.raw('</g></g>')
-    a.css.append('.key{animation:key 6.500s ease-in-out infinite}@keyframes key{0%,9%,100%{transform:none}3%,5%{transform:translateY(6px)}}'); return a.svg(h, t)
+    h = 80 if phone else 72; a, w = tile(theme, phone); k, t, ic = LINKS[i]; face, side, ink = KEYS[k]; m = 3 if phone else 6; r = 11 if phone else 13; b = h - 21; z = 21
+    a.r(m, 13, w - 2 * m, b, side, r); a.raw(f'<g class="key" style="animation-delay:{num(i * 1.1 + 1, 1)}s">'); a.r(m, 8, w - 2 * m, b, face, r); a.raw(f'<path d="M{m + r} 10H{num(w - m - r)}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".38"/>')
+    if phone: a.raw(icon(ic, w / 2 - z / 2, 16, z, ink)); a.t(t, 14.5, w / 2, 55, 'bold', ink, 'middle')
+    else: u = FONTS['bold'].width(t, 18.5); x = (w - u - z - 10) / 2; a.raw(icon(ic, x, 8 + (b - z) / 2, z, ink)); a.t(t, 18.5, x + z + 10, 8 + b / 2 + 6.6, 'bold', ink)
+    a.raw('</g></g>')
+    a.css.append('.key{animation:key 6.500s ease-in-out infinite}@keyframes key{0%,9%,100%{transform:none}3%,5%{transform:translateY(4px)}}'); return a.svg(h, t)
 HEADS = {'work': 'Work', 'fun': 'For fun', 'stats': 'Stats', 'hello': 'Say hello'}
 if __name__ == '__main__':
     out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
