@@ -1,6 +1,6 @@
 <p align="center"><a href="https://fayaznoor.com"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./clocks-dark.svg">
-<img src="./clocks-light.svg" width="100%" alt="A wall of 273 clocks whose hands write: Fayaz Noor. Later: Full Stack.">
+<source media="(prefers-color-scheme: dark)" srcset="./city-dark.svg">
+<img src="./city-light.svg" width="100%" alt="Fayaz Noor, Full-Stack AI Engineer, as a big sign over a city by the water. The buildings stand for open-source projects he helped, among them ordewell, pointblank, great-tables, mteb and mockk. Every lit window is one of his accepted pull requests.">
 </picture></a></p>
 
 **Full-Stack AI Engineer at TensorFold, remote from Peshawar, Pakistan.** I turn AI models into products that companies can rely on.
