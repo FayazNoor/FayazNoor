@@ -1,5 +1,5 @@
 # The live line: the newest accepted pull request and the commits of today. python now.py counts.json <folder>
-# now.json says which pull request it is; fayaznoor.com/latest-pull-request reads it and sends the visitor there.
+# pulls.json feeds the moving drawing on fayaznoor.com. now.json says which pull request it is; fayaznoor.com/latest-pull-request reads it and sends the visitor there.
 from art import *
 def ago(c):                                                 # how long before the count it was accepted
     m = int((datetime.fromisoformat(c['at']) - datetime.fromisoformat(c['now']['at'].replace('Z', '+00:00'))).total_seconds() // 60)
@@ -21,5 +21,6 @@ def strip(c, theme, phone):
 if __name__ == '__main__':
     c, out = json.loads(pathlib.Path(sys.argv[1]).read_text()), pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
     (out / 'now.json').write_text(json.dumps({k: c['now'][k] for k in ('url', 'repo', 'title', 'at')}))
+    (out / 'pulls.json').write_text(json.dumps(c['site'], ensure_ascii=False, separators=(',', ':')))      # read by fayaznoor.com/pulls.json
     for t in THEMES:
         for phone in (False, True): (out / f'now-strip-{"phone-" if phone else ""}{t}.svg').write_text(strip(c, t, phone))

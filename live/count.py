@@ -1,6 +1,6 @@
 # Counts what is on the board, straight from GitHub: accepted pull requests, languages and the tools found in my own projects.
 # GH_TOKEN=... python count.py counts.json      (WITH_PRIVATE=1 also counts my private projects: numbers only, never their names)
-import base64, json, os, pathlib, re, subprocess, sys, tempfile, urllib.request
+import base64, json, os, pathlib, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -42,9 +42,15 @@ def pages(field, inner, size):
         c = next(iter(d.values())); yield from c['nodes']
         if not c['pageInfo']['hasNextPage']: return
         after = c['pageInfo']['endCursor']
-def today():                                               # commits of this day in Peshawar, the same number as in GitHub's own graph
-    day = datetime.now(timezone(timedelta(hours=5))).strftime('%Y-%m-%d'); q = 'query($me:String!,$a:DateTime!,$b:DateTime!){user(login:$me){contributionsCollection(from:$a,to:$b){totalCommitContributions}}}'
-    return ask(q, me=ME, a=day + 'T00:00:00+05:00', b=day + 'T23:59:59+05:00')['contributionsCollection']['totalCommitContributions']
+def today():                                               # commits of this day in Peshawar, private projects too, every commit once
+    day = datetime.now(timezone(timedelta(hours=5))).strftime('%Y-%m-%d'); seen = set()
+    for page in range(1, 11):
+        q = urllib.parse.urlencode({'q': f'author:{ME} author-date:>={day}T00:00:00+05:00', 'per_page': 100, 'page': page})
+        d = json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com/search/commits?' + q, headers={'Authorization': 'bearer ' + TOKEN, 'User-Agent': 'profile-board'}), timeout=60)); seen |= {i['sha'] for i in d['items']}
+        if len(d['items']) < 100: break
+    return len(seen)
+VAGUE = {'shared', 'mobile', 'app', 'web', 'core', 'docs', 'website', 'sdk', 'cli', 'api', 'server', 'client'}
+def label(r): return r['nameWithOwner'] if r['name'] in VAGUE else r['name']      # 'mobile' alone says nothing, 'lichess-org/mobile' does
 def picture(url):                                           # the picture of the project, small; without it a letter is drawn
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-board'}), timeout=15); b = r.read(200_000); kind = r.headers.get_content_type()
@@ -62,7 +68,7 @@ def scan(name):
 
 def main(out):
     with ThreadPoolExecutor(6) as pool:
-        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'title url mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login avatarUrl(size:96)}} files(first:60){nodes{path additions}}', 50)))
+        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'number title url mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login avatarUrl(size:96)}} files(first:60){nodes{path additions}}', 50)))
         repos = [r for r in pages('repositories(ownerAffiliations:OWNER,isFork:false)', 'name isPrivate languages(first:20){totalSize edges{size node{name}}}', 100) if r['name'] not in (ME, ME + '.github.io') and r['languages']['edges'] and (PRIVATE or not r['isPrivate'])]
         found = list(pool.map(lambda r: scan(r['name']), repos)); prs = prs.result()
     prs = sorted((p for p in prs if not p['repository']['isPrivate'] and p['repository']['owner']['login'] != ME and p['repository']['stargazerCount'] >= 5), key=lambda p: p['mergedAt'], reverse=True)   # projects that other people use
@@ -71,7 +77,7 @@ def main(out):
         n = Counter()
         for f in p['files']['nodes']:
             if (e := os.path.splitext(f['path'])[1].lower()) in LANG: n[LANG[e]] += f['additions'] + 1
-        flows[p['repository']['name'], n.most_common(1)[0][0] if n else 'Texts'] += 1
+        flows[label(p['repository']), n.most_common(1)[0][0] if n else 'Texts'] += 1
     theirs, mine, tools = Counter(), Counter(), Counter(t for f in found for t in f)
     for p in prs: theirs.update({LANG[e] for f in p['files']['nodes'] if (e := os.path.splitext(f['path'])[1].lower()) in LANG})
     for r in repos:
@@ -79,14 +85,18 @@ def main(out):
         for e in r['languages']['edges']:
             if e['node']['name'] in OWN: size[OWN[e['node']['name']]] += e['size']
         mine.update(l for l, s in size.items() if s >= 5000 and s >= .02 * r['languages']['totalSize'])
-    c = {'at': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'pulls': len(prs), 'projects': len({p['repository']['nameWithOwner'] for p in prs}), 'own': len(repos), 'private': PRIVATE,
-         'today': today(), 'now': {'url': prs[0]['url'], 'repo': prs[0]['repository']['name'], 'title': prs[0]['title'], 'at': prs[0]['mergedAt'], 'picture': picture(prs[0]['repository']['owner']['avatarUrl'])},
-         'latest': [[p['mergedAt'], p['repository']['name'], p['title']] for p in prs[:5]],
-         'titles': [[p['repository']['name'], p['title']] for p in reversed(prs)], 'flows': [[a, b, n] for (a, b), n in flows.most_common()],
+    # for the moving drawing on fayaznoor.com: the projects by size, every pull request in the order of its acceptance, and the newest one of the three best known projects
+    old = prs[::-1]; size = Counter(label(p['repository']) for p in old); names = [n for n, _ in size.most_common()]; stars = {label(p['repository']): p['repository']['stargazerCount'] for p in old}; when = lambda t: (lambda d: f'{d.day} {d:%b %Y}')(datetime.fromisoformat(t.replace('Z', '+00:00')))
+    picks = [max((i for i, p in enumerate(old) if label(p['repository']) == n)) for n in sorted(names, key=lambda n: -stars[n])[:3]]
+    site = {'total': len(old), 'names': names, 'order': [names.index(label(p['repository'])) for p in old], 'picks': [{'i': i, 'repo': old[i]['repository']['nameWithOwner'], 'n': old[i]['number'], 'when': when(old[i]['mergedAt']), 'title': old[i]['title'].replace('`', '')} for i in picks]}
+    c = {'site': site, 'at': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'pulls': len(prs), 'projects': len({p['repository']['nameWithOwner'] for p in prs}), 'own': len(repos), 'private': PRIVATE,
+         'today': today(), 'now': {'url': prs[0]['url'], 'repo': label(prs[0]['repository']), 'title': prs[0]['title'], 'at': prs[0]['mergedAt'], 'picture': picture(prs[0]['repository']['owner']['avatarUrl'])},
+         'latest': [[p['mergedAt'], label(p['repository']), p['title']] for p in prs[:5]],
+         'titles': [[label(p['repository']), p['title']] for p in reversed(prs)], 'flows': [[a, b, n] for (a, b), n in flows.most_common()],
          'languages': sorted(([l, theirs[l], mine[l]] for l in {*theirs, *mine}), key=lambda l: (-l[1] - l[2], l[0])),
          'tools': {g: sorted(([t, tools[g, t]] for t in T if tools[g, t]), key=lambda t: -t[1]) for g, T in TOOLS.items()}}
     assert c['pulls'] and c['own'] and c['languages'], 'nothing counted: the old board stays'
-    pathlib.Path(out).write_text(json.dumps(c, ensure_ascii=False, indent=1)); print(c['pulls'], 'pull requests,', c['projects'], 'projects,', c['own'], 'own projects')
+    pathlib.Path(out).write_text(json.dumps(c, ensure_ascii=False, indent=1)); print(c['today'], 'commits today,', c['pulls'], 'pull requests,', c['projects'], 'projects,', c['own'], 'own projects')
 
 def check():
     assert names_in('a/requirements.txt', 'streamlit>=1\n# x\nscikit-learn==1\n') == {'streamlit', 'scikit_learn'}
