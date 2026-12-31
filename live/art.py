@@ -1,5 +1,5 @@
 # What every picture on the page shares: colours, letters as outlines, the purple light, the big numbers and the newest work.
-import json, pathlib, re, sys, unicodedata
+import json, pathlib, random, re, sys, unicodedata
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from letters import Font, num
@@ -30,7 +30,8 @@ class Art:
     def svg(s, h, label):
         T = max(12, s.lit * .8); a = lambda t: num(100 * t / T, 2)
         css = f'@keyframes l{{0%{{opacity:0}}{a(.3)}%,{a(2)}%{{opacity:1}}{a(2.6)}%,100%{{opacity:0}}}}.l{{opacity:0;animation:l {num(T)}s linear infinite}}' + ''.join(s.css) + '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
-        body = re.sub(r'@(\d+)@', lambda m: num(1 + int(m[1]) * T / max(1, s.lit), 2), ''.join(s.out))
+        turn = random.Random(3).sample(range(s.lit), s.lit)     # the light jumps, it does not run down a list
+        body = re.sub(r'@(\d+)@', lambda m: num(1 + turn[int(m[1])] * T / max(1, s.lit), 2), ''.join(s.out))
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {num(h)}" width="{s.w}" height="{num(h)}" role="img" aria-label="{label}"><style>{css}</style><defs>{"".join(s.defs)}</defs>{body}</svg>'
 def when(c): d = datetime.fromisoformat(c['at']).astimezone(PKT); return f'Counted {d.day} {d:%B %Y, %H:%M}, Peshawar time'
 def numbers(a, c, y, phone):                                # four numbers, each with what it counts

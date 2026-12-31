@@ -46,7 +46,7 @@ def draw(c, theme, phone):
     for j, i in enumerate(rest): w = (W - g * (cols - 1)) / cols; box(i, j % cols * (w + g), y + j // cols * (40 + g), w, 40, 'panel', 'ink')
     y += -(-len(rest) // cols) * (40 + g) + 34
     # 3: tools
-    head('Tools', 'the bigger the word, the more of my projects use it'); G = list(c['tools'].items()); cols = 2 if phone else 4; gap = 26 if phone else 30; cw = (W - gap * (cols - 1)) / cols
+    head('Tools', 'from the code of my own projects, the most used ones first'); G = list(c['tools'].items()); cols = 2 if phone else 4; gap = 26 if phone else 30; cw = (W - gap * (cols - 1)) / cols
     for r in range(0, len(G), cols):
         H = 236 if phone else 250
         for i, (name, T) in enumerate(G[r:r + cols]):
@@ -56,7 +56,7 @@ def draw(c, theme, phone):
             used = sum(z * (.7 + .17 * l) for _, _, z, _, l in words); gy = min(20, max(6, (free - used) / max(1, len(words) - 1))); yy = y + 26
             for p, u, z, h, l in words:
                 p = p.replace('<path ', f'<path transform="translate(0 {num(yy - h + z * .7)})" '); a.raw(p); a.light(f'<rect x="{num(x - 5)}" y="{num(yy - 5)}" width="{num(u + 9)}" height="{num(z * (.7 + .17 * l) + 9)}" fill="{PURPLE}"/>' + re.sub(r'fill="[^"]*"', 'fill="#fff"', p)); yy += z * (.7 + .17 * l) + gy
-        y += H + 26
+        y += H + 38
     # 4: newest
     head('Latest accepted', when(c)); y = latest(a, c, y + 2, phone)
     return a.svg(y + 4, 'Stats: accepted pull requests, languages and tools of Fayaz Noor')
