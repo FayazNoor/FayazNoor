@@ -19,9 +19,12 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
-      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q uharfbuzz==0.57.0 numpy scipy
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip install -q uharfbuzz==0.57.0 numpy scipy pillow
       # PROFILE_TOKEN is optional: a read-only key that also lets my private projects count (numbers only, no names)
-      - run: python3 live/count.py /tmp/counts.json && /tmp/v/bin/python live/board.py /tmp/counts.json /tmp/board && /tmp/v/bin/python live/calendar_page.py /tmp/counts.json /tmp/board
+      - run: |
+          python3 live/count.py /tmp/counts.json
+          cd live && for f in titles_page stats_poster board calendar_page; do /tmp/v/bin/python $f.py /tmp/counts.json /tmp/board & done; /tmp/v/bin/python sections.py /tmp/board
+          for j in $(jobs -p); do wait $j; done
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
           WITH_PRIVATE: ${{ secrets.PROFILE_TOKEN && '1' || '0' }}

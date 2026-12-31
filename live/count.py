@@ -54,10 +54,16 @@ def scan(name):
 
 def main(out):
     with ThreadPoolExecutor(6) as pool:
-        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'title mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login}} files(first:60){nodes{path}}', 50)))
+        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'title mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login}} files(first:60){nodes{path additions}}', 50)))
         repos = [r for r in pages('repositories(ownerAffiliations:OWNER,isFork:false)', 'name isPrivate languages(first:20){totalSize edges{size node{name}}}', 100) if r['name'] not in (ME, ME + '.github.io') and r['languages']['edges'] and (PRIVATE or not r['isPrivate'])]
         found = list(pool.map(lambda r: scan(r['name']), repos)); prs = prs.result()
     prs = sorted((p for p in prs if not p['repository']['isPrivate'] and p['repository']['owner']['login'] != ME and p['repository']['stargazerCount'] >= 5), key=lambda p: p['mergedAt'], reverse=True)   # projects that other people use
+    flows = Counter()                                       # project -> language of the biggest part of the change
+    for p in prs:
+        n = Counter()
+        for f in p['files']['nodes']:
+            if (e := os.path.splitext(f['path'])[1].lower()) in LANG: n[LANG[e]] += f['additions'] + 1
+        flows[p['repository']['name'], n.most_common(1)[0][0] if n else 'Texts'] += 1
     theirs, mine, tools = Counter(), Counter(), Counter(t for f in found for t in f)
     for p in prs: theirs.update({LANG[e] for f in p['files']['nodes'] if (e := os.path.splitext(f['path'])[1].lower()) in LANG})
     for r in repos:
@@ -67,6 +73,7 @@ def main(out):
         mine.update(l for l, s in size.items() if s >= 5000 and s >= .02 * r['languages']['totalSize'])
     c = {'at': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'pulls': len(prs), 'projects': len({p['repository']['nameWithOwner'] for p in prs}), 'own': len(repos), 'private': PRIVATE,
          'latest': [[p['mergedAt'], p['repository']['name'], p['title']] for p in prs[:5]],
+         'titles': [[p['repository']['name'], p['title']] for p in reversed(prs)], 'flows': [[a, b, n] for (a, b), n in flows.most_common()],
          'languages': sorted(([l, theirs[l], mine[l]] for l in {*theirs, *mine}), key=lambda l: (-l[1] - l[2], l[0])),
          'tools': {g: sorted(([t, tools[g, t]] for t in T if tools[g, t]), key=lambda t: -t[1]) for g, T in TOOLS.items()}}
     assert c['pulls'] and c['own'] and c['languages'], 'nothing counted: the old board stays'
