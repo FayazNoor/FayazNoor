@@ -1,6 +1,6 @@
 <p align="center"><a href="https://fayaznoor.com"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./city-dark.svg">
-<img src="./city-light.svg" width="100%" alt="Fayaz Noor, Full-Stack AI Engineer, as a big sign over a city by the water. The buildings stand for open-source projects he helped, among them ordewell, pointblank, great-tables, mteb and mockk. Every lit window is one of his accepted pull requests.">
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/calendar-dark.svg">
+<img src="https://raw.githubusercontent.com/FayazNoor/FayazNoor/board/calendar-light.svg" width="100%" alt="Squares of a GitHub calendar write: Fayaz Noor, Full-Stack AI Engineer. Then: the number of his accepted pull requests, counted live.">
 </picture></a></p>
 
 **Full-Stack AI Engineer at TensorFold, remote from Peshawar, Pakistan.** I turn AI models into products that companies can rely on.
