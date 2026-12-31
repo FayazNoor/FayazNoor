@@ -1,9 +1,11 @@
 <p align="center"><a href="https://fayaznoor.com"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./titles-dark.svg">
-<img src="./titles-light.svg" width="100%" alt="Fayaz Noor, Full-Stack AI Engineer. The name is written in the titles of his 226 accepted pull requests, each title used exactly once.">
+<source media="(prefers-color-scheme: dark)" srcset="./clocks-dark.svg">
+<img src="./clocks-light.svg" width="100%" alt="A wall of 273 clocks whose hands write: Fayaz Noor. Later: Full Stack.">
 </picture></a></p>
 
 **Full-Stack AI Engineer at TensorFold, remote from Peshawar, Pakistan.** I turn AI models into products that companies can rely on.
+
+**BS in Artificial Intelligence** from FAST-NUCES Peshawar, with a silver medal.
 
 ### Work
 
