@@ -11,13 +11,12 @@ clean = lambda t: re.sub(r'\s+', ' ', re.sub(r'[^\x20-\x7e]', '', t.replace('`',
 stream = []                                                                     # one long line: (letter, number of the title, is it the name of the project)
 for i, p in enumerate(pulls): stream += [(c, i, 1) for c in p[0]] + [(' ', i, 0)] + [(c, i, 0) for c in clean(p[1])] + [(' ', -1, 0)] * 2
 stream = stream[:-2]; n = len(stream)
-HOLE = (1296, 596, W, H)                                                        # the corner beside "Noor" stays free for the caption
-def cells(c, r): cw, ch = W / c, H / r; return [(x, y) for y in range(r) for x in range(c) if not ((x + .5) * cw > HOLE[0] and (y + .5) * ch > HOLE[1])]
+def cells(c, r): cw, ch = W / c, H / r; return [(x, y) for y in range(r) for x in range(c)]
 best = min(((lambda k: (k - n if k >= n else 1e6) + abs((W / c) / (H / r) - .60) * 5000)(len(cells(c, r))), c, r) for c in range(180, 270) for r in range(60, 100)); NC, NR = best[1:]; CELL = cells(NC, NR); CW, CH = W / NC, H / NR
 def shape():                                                                    # his name as one smooth shape: inside it the wall is dark with light letters
     f = lambda z: (lambda q: (q.set_variation_by_axes([900, 100]), q)[1])(ImageFont.truetype(F + '/Archivo.ttf', z)); z = 1000 * (W - 60) / f(1000).getlength('Fayaz'); im = Image.new('L', (W * SS, H * SS), 0); d = ImageDraw.Draw(im); g = f(round(z * SS)); base = 22 + .69 * z
     for t, y in (('Fayaz', base), ('Noor', base + .752 * z)): d.text((26 * SS, y * SS), t, font=g, fill=255, anchor='ls')
-    return im, z, base + .752 * z
+    x0, t, x1, b = im.getbbox(); up = round((H * SS - t - b) / 2); mid = Image.new('L', im.size, 0); mid.paste(im, (0, up)); return mid, z, base + .752 * z + up / SS      # in the middle from top to bottom
 NAME, SIZE, BASE2 = shape()
 def mono(w, size): f = ImageFont.truetype(F + '/MartianMono.ttf', size); f.set_variation_by_axes([w if 'eight' in str(a['name']) else 75 for a in f.get_variation_axes()]); return f
 def wall(theme):
@@ -46,12 +45,18 @@ def lights():
         g = ''.join(f'<rect x="{num(min(v) * CW - 5)}" y="{num(y * CH - .6)}" width="{num((max(v) - min(v) + 1) * CW + 10 - (CW if len(runs) == 1 else 0))}" height="{num(CH + 1.2)}" rx="3" fill="#8250df"/>' for y, v in runs.items()) + ''.join(f'<use href="#g{ord(c)}" x="{num((x + .5) * CW)}" y="{num((y + .5) * CH + size * .33)}"/>' for c, x, y in at[i] if c != ' ' and not glyph.setdefault(c, 0)); out.append((k, g))
     defs = ''.join(f'<path id="g{ord(c)}" d="{f.path(c, size, 0, 0, anchor="middle", p=2)}"/>' for c in glyph); return defs, out
 if __name__ == '__main__':
-    print(n, 'letters in', len(CELL), 'places, grid', NC, 'x', NR, 'cell', round(CW, 2), round(CH, 2), 'name', round(SIZE), 'base', round(BASE2)); defs, li = lights(); cap, cb = Font('MonaSans', wght=560), Font('MonaSans', wght=720); x0 = HOLE[0] + 26
+    print(n, 'letters in', len(CELL), 'places, grid', NC, 'x', NR, 'cell', round(CW, 2), round(CH, 2), 'name', round(SIZE), 'base', round(BASE2)); defs, li = lights()
     with ProcessPoolExecutor(2) as ex: walls = dict(zip(('light', 'dark'), ex.map(wall, ('light', 'dark'))))
     for theme, ink, soft, hot, halo in (('light', '#1f2328', '#59636e', '#8250df', '#ffffff'), ('dark', '#f0f6fc', '#9198a1', '#c297ff', '#0d1117')):
         css = f'@keyframes l{{0%{{opacity:0}}{num(100 * .35 / T, 2)}%,{num(100 * (LIFE - .7) / T, 2)}%{{opacity:1}}{num(100 * LIFE / T, 2)}%,100%{{opacity:0}}}}.l{{opacity:0;animation:l {num(T)}s linear infinite}}'
         body = ''.join(f'<g class="l" style="animation-delay:{num(k * T / SHOWN - 1.2 - (T if k * T / SHOWN < 1.2 else 0), 2)}s">{g}</g>' for k, g in li)
-        lines = ((cb, 'Full-Stack AI Engineer', 33, ink), (cap, 'My name, written in the', 27, soft), (cap, f'titles of my {len(ALL)} accepted' if len(ALL) <= 300 else 'titles of my last 300', 27, soft), (cap, 'pull requests. Every title' if len(ALL) <= 300 else 'accepted changes. Every', 27, soft), (cap, 'is there exactly once.' if len(ALL) <= 300 else 'title is there just once.', 27, soft)); ys = [BASE2 - 148, BASE2 - 105, BASE2 - 70, BASE2 - 35, BASE2]
-        text = ''.join(f'<path d="{f.path(t, z, x0, y)}" fill="{c}"/>' for (f, t, z, c), y in zip(lines, ys))
-        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W // 2}" height="{H // 2}" role="img" aria-label="Fayaz Noor, Full-Stack AI Engineer. The name is written in the titles of his accepted pull requests."><style>{css}@media (prefers-reduced-motion:reduce){{.l{{animation:none}}}}</style><defs>{defs}</defs><image href="{walls[theme]}" width="{W}" height="{H}"/><g fill="#ffffff">{body}</g>{text}</svg>'''
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W // 2}" height="{H // 2}" role="img" aria-label="Fayaz Noor, Full-Stack AI Engineer. The name is written in the titles of his accepted pull requests."><style>{css}@media (prefers-reduced-motion:reduce){{.l{{animation:none}}}}</style><defs>{defs}</defs><image href="{walls[theme]}" width="{W}" height="{H}"/><g fill="#ffffff">{body}</g></svg>'''
         OUT.mkdir(parents=True, exist_ok=True); (OUT / f'titles-{theme}.svg').write_text(svg); print(theme, len(svg) // 1024, 'KB')
+    from art import Art, THEMES, black; from rows import wrap       # the line under the poster
+    many = f'my {len(ALL)}' if len(ALL) <= 300 else 'my last 300'; say = f'My name, written in the titles of {many} accepted pull requests. Every title is there exactly once.'
+    for theme in THEMES:
+        for phone in (False, True):
+            a = Art(400 if phone else 846, theme); w = 15.5; y = 13     # first the caption of the poster, then his line
+            for l in wrap(say, w, a.w): a.t(l, w, 0, y, 'body', 'soft'); y += 21
+            y += 27; line = 'You bring the problem. I bring it back as software.'; z = 29 if phone else min(30, a.w / black(100).width(line, 1)); L = ['You bring the problem.', 'I bring it back as software.'] if phone else [line]; z = min(z, *(a.w / black(100).width(l, 1) for l in L)); [a.t(l, z, 0, y + i * z * 1.16, 'black') for i, l in enumerate(L)]; y += (len(L) - 1) * z * 1.16
+            (OUT / f'caption-{"phone-" if phone else ""}{theme}.svg').write_text(a.svg(y + 8, say + ' ' + line))
