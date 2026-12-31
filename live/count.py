@@ -1,9 +1,9 @@
 # Counts what is on the board, straight from GitHub: accepted pull requests, languages and the tools found in my own projects.
 # GH_TOKEN=... python count.py counts.json      (WITH_PRIVATE=1 also counts my private projects: numbers only, never their names)
-import json, os, pathlib, re, subprocess, sys, tempfile, urllib.request
+import base64, json, os, pathlib, re, subprocess, sys, tempfile, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 ME, TOKEN, PRIVATE = 'FayazNoor', os.environ['GH_TOKEN'], os.environ.get('WITH_PRIVATE') == '1'
 LANG = {'.py': 'Python', '.pyi': 'Python', '.ts': 'TypeScript', '.tsx': 'TypeScript', '.js': 'JavaScript', '.jsx': 'JavaScript', '.mjs': 'JavaScript', '.kt': 'Kotlin', '.rs': 'Rust', '.dart': 'Dart', '.go': 'Go', '.java': 'Java', '.cs': 'C#', '.cpp': 'C++', '.php': 'PHP', '.swift': 'Swift', '.sql': 'SQL'}
 OWN = {'Jupyter Notebook': 'Python', 'PLpgSQL': 'SQL', **{v: v for v in LANG.values()}}
@@ -42,6 +42,14 @@ def pages(field, inner, size):
         c = next(iter(d.values())); yield from c['nodes']
         if not c['pageInfo']['hasNextPage']: return
         after = c['pageInfo']['endCursor']
+def today():                                               # commits of this day in Peshawar, the same number as in GitHub's own graph
+    day = datetime.now(timezone(timedelta(hours=5))).strftime('%Y-%m-%d'); q = 'query($me:String!,$a:DateTime!,$b:DateTime!){user(login:$me){contributionsCollection(from:$a,to:$b){totalCommitContributions}}}'
+    return ask(q, me=ME, a=day + 'T00:00:00+05:00', b=day + 'T23:59:59+05:00')['contributionsCollection']['totalCommitContributions']
+def picture(url):                                           # the picture of the project, small; without it a letter is drawn
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'profile-board'}), timeout=15); b = r.read(200_000); kind = r.headers.get_content_type()
+        return f'data:{kind};base64,{base64.b64encode(b).decode()}' if kind in ('image/png', 'image/jpeg', 'image/gif', 'image/webp') and len(b) < 200_000 else ''
+    except OSError: return ''
 def scan(name):
     with tempfile.TemporaryDirectory() as t:
         r = subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:limit=2m', f'https://x-access-token:{TOKEN}@github.com/{ME}/{name}.git', t + '/r'], capture_output=True, env={**os.environ, 'GIT_TERMINAL_PROMPT': '0'})
@@ -54,7 +62,7 @@ def scan(name):
 
 def main(out):
     with ThreadPoolExecutor(6) as pool:
-        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'title mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login}} files(first:60){nodes{path additions}}', 50)))
+        prs = pool.submit(lambda: list(pages('pullRequests(states:MERGED)', 'title url mergedAt repository{name nameWithOwner isPrivate stargazerCount owner{login avatarUrl(size:96)}} files(first:60){nodes{path additions}}', 50)))
         repos = [r for r in pages('repositories(ownerAffiliations:OWNER,isFork:false)', 'name isPrivate languages(first:20){totalSize edges{size node{name}}}', 100) if r['name'] not in (ME, ME + '.github.io') and r['languages']['edges'] and (PRIVATE or not r['isPrivate'])]
         found = list(pool.map(lambda r: scan(r['name']), repos)); prs = prs.result()
     prs = sorted((p for p in prs if not p['repository']['isPrivate'] and p['repository']['owner']['login'] != ME and p['repository']['stargazerCount'] >= 5), key=lambda p: p['mergedAt'], reverse=True)   # projects that other people use
@@ -72,6 +80,7 @@ def main(out):
             if e['node']['name'] in OWN: size[OWN[e['node']['name']]] += e['size']
         mine.update(l for l, s in size.items() if s >= 5000 and s >= .02 * r['languages']['totalSize'])
     c = {'at': datetime.now(timezone.utc).isoformat(timespec='minutes'), 'pulls': len(prs), 'projects': len({p['repository']['nameWithOwner'] for p in prs}), 'own': len(repos), 'private': PRIVATE,
+         'today': today(), 'now': {'url': prs[0]['url'], 'repo': prs[0]['repository']['name'], 'title': prs[0]['title'], 'at': prs[0]['mergedAt'], 'picture': picture(prs[0]['repository']['owner']['avatarUrl'])},
          'latest': [[p['mergedAt'], p['repository']['name'], p['title']] for p in prs[:5]],
          'titles': [[p['repository']['name'], p['title']] for p in reversed(prs)], 'flows': [[a, b, n] for (a, b), n in flows.most_common()],
          'languages': sorted(([l, theirs[l], mine[l]] for l in {*theirs, *mine}), key=lambda l: (-l[1] - l[2], l[0])),

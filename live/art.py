@@ -12,7 +12,7 @@ FONTS = dict(body=Font('MonaSans', wght=560), bold=Font('MonaSans', wght=720), m
 def clean(s): return ' '.join(re.sub(r'[^\x20-\x7e]', '', unicodedata.normalize('NFKD', s).replace('\u2019', "'").replace('`', '')).split())
 SMALL = set('a an the of to in on at by for and or with without from when as is are before after that other into not if its their than'.split())
 def headline(s):                                            # 'fix(import): skip ...' -> 'Skip ...'
-    s = clean(re.sub(r'^\s*(\[[^\]]*\]\s*)?\w+(\([^)]*\))?!?:\s+', '', s)); return s[:1].upper() + s[1:]
+    s = clean(re.sub(r'^\s*(\[[^\]]*\]\s*)?\w+(\([^)]*\))?!?:\s+', '', s)); return s if set('_(.') & set(s.split(' ')[0]) else s[:1].upper() + s[1:]     # names of functions stay as they are
 def fit(s, font, size, w):                                  # shorten at a word, and never end with a loose small word
     f = FONTS[font]; t = s
     while f.width(t, size) > w and ' ' in t: t = t.rsplit(' ', 1)[0]
