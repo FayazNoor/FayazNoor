@@ -23,7 +23,7 @@ jobs:
       # PROFILE_TOKEN is optional: a read-only key that also lets my private projects count (numbers only, no names)
       - run: |
           python3 live/count.py /tmp/counts.json
-          cd live && for f in titles_page stats_cardlogos stats_poster; do /tmp/v/bin/python $f.py /tmp/counts.json /tmp/board & done; for f in sections rows desk; do /tmp/v/bin/python $f.py /tmp/board & done
+          cd live && for f in titles_page stats_cardlogos; do /tmp/v/bin/python $f.py /tmp/counts.json /tmp/board & done; for f in rows desk; do /tmp/v/bin/python $f.py /tmp/board & done
           for j in $(jobs -p); do wait $j; done
         env:
           GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
